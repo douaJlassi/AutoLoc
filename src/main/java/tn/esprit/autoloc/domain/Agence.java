@@ -22,7 +22,7 @@ public class Agence {
     private String adresse;
     private String telephone;
 
-    @OneToMany(mappedBy = "agence")
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     List<Vehicule> vehicules= new ArrayList<>();
 
     @OneToMany(mappedBy = "agence1")

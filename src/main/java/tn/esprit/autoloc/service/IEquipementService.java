@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Vehicule;
 
 import java.util.List;
 
@@ -15,4 +16,5 @@ public interface IEquipementService {
     List<Equipement> getAllEquipement();
 
     void deleteEquipement(Long id);
+
 }

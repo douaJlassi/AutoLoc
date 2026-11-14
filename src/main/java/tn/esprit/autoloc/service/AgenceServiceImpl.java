@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.AgenceRepository;
 
 import java.util.List;
@@ -37,5 +38,15 @@ public class AgenceServiceImpl implements IAgenceService{
     @Override
     public void deleteAgence(Long id) {
         agenceRepository.deleteById(id);
+    }
+
+    @Override
+    public Agence ajouterAgenceEtAffecterVehicules(Agence agence) {
+        agenceRepository.save(agence);
+        agence.getVehicules().forEach(vehicule -> {
+            vehicule.setAgence(agence);
+            agenceRepository.save(agence);
+        });
+        return agence;
     }
 }

@@ -3,6 +3,7 @@ package tn.esprit.autoloc.controller;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IEquipementService;
 
 import java.util.List;
@@ -36,4 +37,6 @@ public class EquipementController {
     public void deleteEquipement(@PathVariable Long id){
         equipementService.deleteEquipement(id);
     }
+
+
 }

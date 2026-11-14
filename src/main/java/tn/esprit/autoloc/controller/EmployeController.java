@@ -38,4 +38,14 @@ public class EmployeController {
     public void deleteEmploye(@PathVariable Long id){
         employeService.deleteEmploye(id);
     }
+
+    @PutMapping("/affecterEmploye/{idEmploye}/{idAgence}")
+    public Employe affecterEmploye(@PathVariable  Long idEmploye, @PathVariable  Long idAgence){
+        return employeService.affecterEmploye(idEmploye,  idAgence);
+    }
+
+    @PutMapping("/desaffecterEmploye/{idEmploye}")
+    public Employe desaffecterEmploye(@PathVariable Long idEmploye){
+        return employeService.desaffecterEmploye(idEmploye);
+    }
 }

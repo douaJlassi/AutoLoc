@@ -2,7 +2,9 @@ package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 import java.util.List;
 
@@ -12,6 +14,7 @@ import java.util.List;
 public class VehiculeServiceImpl implements IVehiculeServiceImpl {
 
     private final VehiculeRepository vehiculeRepository;
+    private final EquipementRepository equipementRepository;
 
     @Override
     public Vehicule getVehiculeById(Long id) {
@@ -36,5 +39,22 @@ public class VehiculeServiceImpl implements IVehiculeServiceImpl {
     @Override
     public List<Vehicule> getAllVehicule() {
         return  vehiculeRepository.findAll();
+    }
+
+    @Override
+    public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule).get();
+        Equipement equipement = equipementRepository.findById(idEquipement).get();
+
+        vehicule.getEquipement().add(equipement);
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule).get();
+        Equipement equipement = equipementRepository.findById(idEquipement).get();
+        vehicule.getEquipement().remove(equipement);
+        return vehiculeRepository.save(vehicule);
     }
 }
