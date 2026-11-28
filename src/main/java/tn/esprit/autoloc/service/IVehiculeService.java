@@ -4,7 +4,7 @@ import tn.esprit.autoloc.domain.Vehicule;
 
 import java.util.List;
 
-public interface IVehiculeServiceImpl {
+public interface IVehiculeService {
 
     Vehicule getVehiculeById(Long id);
 
@@ -19,4 +19,6 @@ public interface IVehiculeServiceImpl {
     Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
 
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+
+    List<Vehicule> getVehiculeByMarque(String marque);
 }

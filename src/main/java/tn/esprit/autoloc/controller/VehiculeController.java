@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Vehicule;
-import tn.esprit.autoloc.service.IVehiculeServiceImpl;
+import tn.esprit.autoloc.service.IVehiculeService;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ import java.util.List;
 
 public class VehiculeController {
 
-    private final IVehiculeServiceImpl vehiculeService;
+    private final IVehiculeService vehiculeService;
 
     @GetMapping("/getAllVehicules")
     public List<Vehicule> getVehicule(){
@@ -52,4 +52,8 @@ public class VehiculeController {
         return vehiculeService.desaffecterEquipement(idVehicule,idEquipement);
     }
 
+    @GetMapping("/getVehiculeByMarque/{marque}")
+    public List<Vehicule> getVehiculeByMarque(@PathVariable String marque){
+        return vehiculeService.getVehiculeByMarque(marque);
+    }
 }
