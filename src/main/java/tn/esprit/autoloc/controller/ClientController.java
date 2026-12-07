@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.controller;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
@@ -44,7 +45,7 @@ public class ClientController {
     }
 
     @PostMapping("/addClientDto")
-    public ClientResponseDto  addClientDto(@RequestBody ClientRequestDto clientRequestDto){
+    public ClientResponseDto  addClientDto(@Valid @RequestBody ClientRequestDto clientRequestDto){
         return clientService.addClient(clientRequestDto);
     }
 
