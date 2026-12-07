@@ -43,4 +43,10 @@ public class AgenceController {
     public Agence affecterAgenceEtVehicules(@RequestBody Agence agence){
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
+
+    @GetMapping("/byNomEndingWith/{suffixe}")
+    public List<Agence> getAgencesByNomEndingWith(
+            @PathVariable String suffixe) {
+        return agenceService.getAgencesByNomEndingWith(suffixe);
+    }
 }

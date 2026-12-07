@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,9 +20,12 @@ public class Reservation {
     private Long idReservation;
     private LocalDate dateDebut;
     private LocalDate dateFin;
+
+    @Enumerated(EnumType.STRING)
     private StatutReservation statut;
 
     @OneToOne(mappedBy ="reservation")
+    @JsonIgnore
     Contrat contrat;
 
     @ManyToOne

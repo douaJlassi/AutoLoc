@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -28,9 +29,11 @@ public class Vehicule {
     private StatutVehicule statut;
 
     @ManyToMany(fetch = FetchType.EAGER)
+    @JsonIgnore
     List<Equipement> equipement= new ArrayList<>();
 
     @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
     private List<Reservation> reservation= new ArrayList<>();
 
     @ManyToOne

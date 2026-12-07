@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
@@ -13,6 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 @AllArgsConstructor
+@Slf4j
 
 public class AgenceServiceImpl implements IAgenceService{
 
@@ -57,7 +60,12 @@ public class AgenceServiceImpl implements IAgenceService{
     public void suivreNombreAgences(){
         List<Agence> agences = agenceRepository.findAll();
         Integer nbAgences = agences.size();
-        System.out.println("Nombre de Agences " + nbAgences);
-        System.out.println("Heure et date :"+ LocalDateTime.now());
+        log.info("Nombre de Agences " + nbAgences);
+        log.info("Heure et date :"+ LocalDateTime.now());
+    }
+
+    @Override
+    public List<Agence> getAgencesByNomEndingWith(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
     }
 }

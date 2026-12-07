@@ -4,6 +4,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientRequestDto;
+import tn.esprit.autoloc.dto.ClientResponseDto;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
@@ -14,6 +17,7 @@ import java.util.List;
 public class ClientController {
 
     private final IClientService clientService;
+    private final ClientMapper clientMapper;
 
     @PostMapping("/addClient")
     public Client addClient(@RequestBody Client client){
@@ -39,4 +43,13 @@ public class ClientController {
         clientService.supprimerClient(id);
     }
 
+    @PostMapping("/addClientDto")
+    public ClientResponseDto  addClientDto(@RequestBody ClientRequestDto clientRequestDto){
+        return clientService.addClient(clientRequestDto);
+    }
+
+    @GetMapping("/getClientDto/{id}")
+    public ClientResponseDto getClientDtoById(@PathVariable Long id){
+        return clientService.getClient(id);
+    }
 }

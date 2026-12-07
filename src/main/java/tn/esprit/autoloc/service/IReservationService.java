@@ -15,4 +15,8 @@ public interface IReservationService {
     Reservation updateReservation(Reservation reservation);
 
     void deleteReservation(Long id);
+
+    List<Reservation> getReservationsByClient(Long idClient);
+
+    List<Object[]> countReservationsByClient();
 }
