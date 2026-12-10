@@ -14,4 +14,6 @@ public interface ReservationRepository extends JpaRepository<Reservation,Long> {
 
     @Query("SELECT r.client.idClient, COUNT(r) FROM Reservation r GROUP BY r.client.idClient")
     List<Object[]> countReservationsByClient();
+
+    List<Reservation> findByClient_IdClient(Long idClient);
 }
